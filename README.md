@@ -55,7 +55,7 @@ A Windows-style app and storage manager for Arch-based Linux.
 <div align="center">
 
 <a href="https://github.com/Syncro24?tab=repositories">
-  <img src="./metrics.svg" alt="GitHub dashboard showing public repositories, stars, forks, followers, and most-used languages" />
+  <img src="./metrics.svg" alt="GitHub dashboard showing public repositories, stars, forks, followers, most-used languages, contribution activity, and streaks" />
 </a>
 
 <sub>Updated daily by GitHub Actions · <a href="https://github.com/Syncro24/Syncro24/actions/workflows/profile-dashboard.yml">View runs or refresh it</a></sub>
