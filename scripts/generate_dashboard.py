@@ -67,13 +67,14 @@ def get_contribution_data():
         return None
 
     to_date = datetime.now(timezone.utc)
-    from_date = to_date - timedelta(days=364)
+    from_date = datetime(to_date.year, 1, 1, tzinfo=timezone.utc)
     query = """
     query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
         contributionsCollection(from: $from, to: $to) {
-          totalContributions
+          totalCommitContributions
           contributionCalendar {
+            totalContributions
             weeks {
               contributionDays {
                 date
@@ -109,13 +110,15 @@ def get_contribution_data():
         with urlopen(request, timeout=30) as response:
             result = json.load(response)
         collection = result["data"]["user"]["contributionsCollection"]
+        calendar = collection["contributionCalendar"]
         days = [
             day
-            for week in collection["contributionCalendar"]["weeks"]
+            for week in calendar["weeks"]
             for day in week["contributionDays"]
         ]
         return {
-            "total": collection["totalContributions"],
+            "total": calendar["totalContributions"],
+            "commits": collection["totalCommitContributions"],
             "days": days,
         }
     except (KeyError, TypeError, json.JSONDecodeError, HTTPError, URLError, RuntimeError):
@@ -144,7 +147,7 @@ def get_activity_fallback():
             "contributionCount": count,
             "contributionLevel": "NONE" if count == 0 else "FIRST_QUARTILE",
         })
-    return {"total": sum(counts.values()), "days": days}
+    return {"total": sum(counts.values()), "commits": None, "days": days}
 
 
 def calculate_streaks(days):
@@ -194,7 +197,7 @@ def render_activity_card(activity):
     }
 
     today = datetime.now(timezone.utc).date()
-    start = today - timedelta(days=364)
+    start = datetime(today.year, 1, 1).date()
     start -= timedelta(days=start.weekday())
     weeks = []
     week = 0
@@ -229,6 +232,13 @@ def render_activity_card(activity):
             week += 1
 
     grid = "".join(weeks)
+    if activity["commits"] is None:
+        activity_summary = f'{activity["total"]:,} RECENT PUBLIC EVENTS'
+    else:
+        activity_summary = (
+            f'{activity["commits"]:,} COMMITS · {activity["total"]:,} '
+            f'CONTRIBUTIONS IN {today.year}'
+        )
     path = "M 58 380 "
     for row, y in enumerate(range(376, 449, 12)):
         left = 58
@@ -257,7 +267,7 @@ def render_activity_card(activity):
     return f"""
   <rect x="32" y="326" width="896" height="206" rx="14" fill="#161b22" stroke="#30363d"/>
   <text x="58" y="357" fill="#8957e5" font-size="12" font-weight="700" letter-spacing="1">ACTIVITY SNAKE</text>
-  <text x="58" y="372" fill="#8b949e" font-size="10">{activity["total"]:,} CONTRIBUTIONS IN THE LAST YEAR</text>
+  <text x="58" y="372" fill="#8b949e" font-size="10">{activity_summary}</text>
   <path id="snake-path" d="{path}" fill="none" stroke="none"/>
   {grid}
   <g id="activity-snake">
