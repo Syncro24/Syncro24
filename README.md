@@ -54,10 +54,11 @@ A Windows-style app and storage manager for Arch-based Linux.
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Syncro24&show_icons=true&hide_border=true&theme=transparent&title_color=8957e5&icon_color=8957e5&text_color=8b949e&count_private=true" alt="GitHub stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Syncro24&layout=compact&hide_border=true&theme=transparent&title_color=8957e5&text_color=8b949e" alt="Top languages" />
+<a href="https://github.com/Syncro24?tab=repositories">
+  <img src="./metrics.svg" alt="GitHub dashboard showing public repositories, stars, forks, followers, and most-used languages" />
+</a>
 
-[![GitHub Streak](https://streak-stats.demolab.com?user=Syncro24&hide_border=true&theme=transparent&ring=8957E5&fire=8957E5&currStreakLabel=8957E5&sideLabels=8B949E&dates=8B949E)](https://github.com/Syncro24)
+<sub>Updated daily by GitHub Actions · <a href="https://github.com/Syncro24/Syncro24/actions/workflows/profile-dashboard.yml">View runs or refresh it</a></sub>
 
 </div>
 
